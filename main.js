@@ -327,7 +327,7 @@ $$('.magnetic').forEach((el) => {
   const FLOWERS = ['🌹', '🌹', '🌹', '🌸', '🌺', '🌷', '🌹', '💐', '🌸', '🌹'];
   const small = innerWidth < 820, NB = small ? 22 : 36, NR = small ? 18 : 30;
   const bloom = document.createElement('div'); bloom.className = 'bloom';
-  bloom.innerHTML = '<div class="bloom-msg"><span>I love you</span><b>my Mahii princess</b></div>';
+  bloom.innerHTML = '<div class="bloom-msg"><span>I love you</span><b>my Mahii princess</b><em>11.03 ♥</em></div>';
   const msg = bloom.querySelector('.bloom-msg');
   const mk = (cls) => { const f = document.createElement('i'); f.className = 'flower ' + cls; bloom.appendChild(f); return f; };
   const blooms = Array.from({ length: NB }, () => mk('b')), rains = Array.from({ length: NR }, () => mk('r'));
