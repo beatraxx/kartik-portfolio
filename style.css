@@ -22,7 +22,7 @@ img,video{display:block;max-width:100%}
 ::selection{background:var(--amber);color:#000}
 
 .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
-.h2{font-family:var(--display);font-weight:400;font-size:clamp(48px,7.5vw,128px);line-height:.92;text-transform:uppercase;letter-spacing:-.005em}
+.h2{font-family:var(--display);font-weight:400;font-size:clamp(48px,min(7.5vw,13vh),128px);line-height:.92;text-transform:uppercase;letter-spacing:-.005em}
 
 /* ---------- canvas / overlays ---------- */
 #avatar{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;transition:opacity .8s ease}
@@ -82,9 +82,9 @@ main{position:relative;z-index:2}
 .btn-solid{background:var(--ink);color:#000;border-color:var(--ink)}
 
 /* ---------- hero ---------- */
-.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;padding:0 var(--pad) 12vh}
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;padding:96px var(--pad) 12vh}
 .hero-inner{max-width:62vw;position:relative;z-index:2}
-.hero-title{font-family:var(--display);font-weight:400;font-size:clamp(56px,9.6vw,176px);line-height:.88;text-transform:uppercase;letter-spacing:-.01em}
+.hero-title{font-family:var(--display);font-weight:400;font-size:clamp(56px,min(9.6vw,14.5vh),176px);line-height:.88;text-transform:uppercase;letter-spacing:-.01em}
 .hero-title .line{display:block;overflow:hidden;padding-bottom:.02em}
 .hero-title .w{display:inline-block;will-change:transform}
 .hero-title em{font-size:1.04em;line-height:.8}
@@ -106,7 +106,7 @@ main{position:relative;z-index:2}
 
 /* ---------- manifesto ---------- */
 .manifesto{min-height:170vh;padding:30vh var(--pad);display:flex;align-items:flex-start}
-.manifesto-text{position:sticky;top:22vh;font-family:var(--display);font-size:clamp(40px,6.4vw,112px);line-height:1;text-transform:uppercase;max-width:1500px}
+.manifesto-text{position:sticky;top:22vh;font-family:var(--display);font-size:clamp(40px,min(6.4vw,10vh),112px);line-height:1;text-transform:uppercase;max-width:1500px}
 .manifesto-text .mw{display:inline-block;opacity:.12;transition:none}
 .manifesto-text em{font-size:1.06em}
 
@@ -162,7 +162,7 @@ main{position:relative;z-index:2}
 /* ---------- me / deck ---------- */
 .me{height:100vh;min-height:640px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .me-title{position:absolute;top:12vh;left:0;right:0;text-align:center;z-index:5}
-.me-h{font-size:clamp(56px,9vw,150px)}
+.me-h{font-size:clamp(56px,min(9vw,13vh),150px)}
 .facts{list-style:none;position:absolute;inset:0;pointer-events:none}
 .fact{position:absolute;display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px solid var(--line);border-radius:18px;background:rgba(18,18,20,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .fact b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;color:var(--amber);text-transform:uppercase}
@@ -186,7 +186,7 @@ main{position:relative;z-index:2}
 /* ---------- contact ---------- */
 .contact{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:20vh var(--pad) 30px;position:relative}
 .contact-inner{position:relative;z-index:2}
-.contact-title{font-family:var(--display);font-weight:400;font-size:clamp(60px,11vw,200px);line-height:.86;text-transform:uppercase}
+.contact-title{font-family:var(--display);font-weight:400;font-size:clamp(60px,min(11vw,17vh),200px);line-height:.86;text-transform:uppercase}
 .contact-title .line{display:block;overflow:hidden}
 .contact-title .w{display:inline-block}
 .contact-sub{margin-top:28px;font-size:clamp(18px,1.6vw,24px);color:#c9c3bb;max-width:520px}
