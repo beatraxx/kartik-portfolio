@@ -26,7 +26,7 @@ scrollTo(0, 0);
 // ---------------- smooth scroll ----------------
 let lenis = null;
 if (!reduce && window.Lenis) {
-  lenis = new window.Lenis({ lerp: 0.07, wheelMultiplier: 0.75, touchMultiplier: 0.9 });
+  lenis = new window.Lenis({ lerp: 0.06, wheelMultiplier: 0.55, touchMultiplier: 0.75 });
   lenis.stop();
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -100,7 +100,7 @@ function buildScroll() {
   // pinned zoom: scroll pulls the camera into his face, holds, then lets go
   const ease = (x) => x * x * (3 - 2 * x);
   const zoomAt = (p) => (p < 0.45 ? ease(p / 0.45) : p < 0.72 ? 1 : 1 - ease((p - 0.72) / 0.28));
-  gsap.timeline({ scrollTrigger: { trigger: '.hero', pin: true, start: 'top top', end: '+=200%', scrub: true,
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', pin: true, start: 'top top', end: '+=280%', scrub: true,
       onUpdate: (s) => avatar && avatar.setZoom && avatar.setZoom(zoomAt(s.progress)) } })
     .to('.hero-inner, .hero-tag, .scroll-cue', { opacity: 0, y: -40, duration: 0.3, ease: 'none' }, 0)
     .to('.zoom-cap', { opacity: 1, duration: 0.1 }, 0.42)
@@ -130,7 +130,7 @@ function buildScroll() {
   if (dom) {
     const env = (p) => (p < 0.3 ? ease(p / 0.3) : p < 0.75 ? 1 : 1 - ease((p - 0.75) / 0.25));
     ScrollTrigger.create({
-      trigger: dom, pin: true, start: 'top top', end: '+=240%', scrub: true,
+      trigger: dom, pin: true, start: 'top top', end: '+=330%', scrub: true,
       onToggle: (s) => { if (s.isActive) placeAvatar(dom); else if (avatar) { avatar.setZoom && avatar.setZoom(0); avatar.setCurse && avatar.setCurse(0); } document.body.classList.toggle('in-domain', s.isActive); if (!s.isActive) document.body.style.setProperty('--d', 0); },
       onUpdate: (s) => {
         const p = s.progress, e = env(p);
@@ -147,7 +147,7 @@ function buildScroll() {
   const hz = gsap.to(track, {
     x: () => -dist(), ease: 'none',
     scrollTrigger: {
-      trigger: '.method', pin: true, scrub: 1, start: 'top top', end: () => '+=' + Math.round(dist() * 1.6), invalidateOnRefresh: true,
+      trigger: '.method', pin: true, scrub: 1, start: 'top top', end: () => '+=' + Math.round(dist() * 2.2), invalidateOnRefresh: true,
       onUpdate: (s) => { $('#methodBar').style.width = s.progress * 100 + '%'; },
       onEnter: () => methodShape(rules[0], 0), onEnterBack: () => methodShape(rules[rules.length - 1], rules.length - 1),
     },
@@ -246,7 +246,7 @@ function buildRetention() {
   };
   render(0); setChartH();
   ScrollTrigger.create({
-    trigger: sec, pin: true, scrub: true, start: 'top top', end: '+=320%',
+    trigger: sec, pin: true, scrub: true, start: 'top top', end: '+=440%',
     onToggle: (s) => { if (s.isActive) { placeAvatar(sec); $('#avatar').classList.add('dim'); } },
     onUpdate: (s) => render(Math.min(1, s.progress / 0.92)),
   });
