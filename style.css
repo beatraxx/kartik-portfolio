@@ -105,7 +105,7 @@ main{position:relative;z-index:2}
 .marquee-track span:nth-child(4n+3){font-family:var(--serif);font-style:italic;text-transform:none;color:var(--amber)}
 
 /* ---------- manifesto ---------- */
-.manifesto{min-height:170vh;padding:30vh var(--pad);display:flex;align-items:flex-start}
+.manifesto{min-height:240vh;padding:30vh var(--pad);display:flex;align-items:flex-start}
 .manifesto-text{position:sticky;top:22vh;font-family:var(--display);font-size:clamp(40px,min(6.4vw,10vh),112px);line-height:1;text-transform:uppercase;max-width:1500px}
 .manifesto-text .mw{display:inline-block;opacity:.12;transition:none}
 .manifesto-text em{font-size:1.06em}
