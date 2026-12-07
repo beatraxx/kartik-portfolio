@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartik — I engineer attention</title>
+<meta name="description" content="Kartik. Video editor, Blender 3D artist and motion designer. I build videos people can't scroll past.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&text=%E9%A0%98%E5%9F%9F%E5%B1%95%E9%96%8B%E4%BC%8F%E9%AD%94%E5%BE%A1%E5%BB%9A%E5%AD%90&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+
+<!-- loader -->
+<div class="loader" id="loader">
+  <div class="loader-top"><span>KARTIK</span><span>Portfolio · v11.03</span></div>
+  <div class="loader-count"><span id="loaderNum">00</span></div>
+  <div class="loader-line"><i id="loaderBar"></i></div>
+  <div class="loader-foot">Engineering attention…</div>
+</div>
+
+<canvas id="avatar" aria-hidden="true"></canvas>
+<div class="domain-bg" aria-hidden="true"><i class="shrine"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="bubble" id="bubble" aria-live="polite"></div>
+<div class="cursor" aria-hidden="true"><svg class="cursor-strand"><path/></svg><i class="cursor-ring"><span class="cursor-label"></span></i><svg class="cursor-dot" viewBox="-12 -12 24 24"><path class="sp"/><circle r="1.6"/></svg></div>
+
+<header class="nav">
+  <a href="#top" class="logo magnetic">KARTIK<sup>®</sup></a>
+  <nav>
+    <a href="#method">Method</a>
+    <a href="#hook">Retention</a>
+    <a href="#me">Me</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="clock"><i class="pulse"></i><span id="clock">IST --:--</span></div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="top" data-anim="wave,idle" data-cx="1.55" data-cx-m="0" data-cy-m="1.05">
+    <div class="hero-inner">
+      <p class="eyebrow reveal-up">Video editor · Blender 3D artist · Motion designer</p>
+      <h1 class="hero-title">
+        <span class="line"><span class="w">I don't just</span></span>
+        <span class="line"><span class="w">edit videos.</span></span>
+        <span class="line accent-line"><span class="w"><em>I engineer</em></span></span>
+        <span class="line"><span class="w outline">attention.</span></span>
+      </h1>
+      <div class="hero-foot reveal-up">
+        <p>Every frame I touch has a job:<br><b>hook</b>, <b>hold</b>, or <b>hit</b>.</p>
+        <a href="#contact" class="btn magnetic" data-cursor="Let's go"><span>Send me a video</span><i>↗</i></a>
+      </div>
+    </div>
+    <div class="hero-tag reveal-up"><span>(yep, that's me)</span><span class="move-hint">click me · drag me</span></div>
+    <div class="scroll-cue"><span>Scroll</span><i></i></div>
+    <p class="zoom-cap">Eyes on the <em>hook.</em></p>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marquee" aria-label="Skills">
+    <div class="marquee-track" id="marquee">
+      <span>Hooks</span><b>✦</b><span>Punch-ins</span><b>✦</b><span>Whip transitions</span><b>✦</b><span>Sound design</span><b>✦</b><span>Animated captions</span><b>✦</b><span>Blender 3D</span><b>✦</b><span>Motion graphics</span><b>✦</b><span>Kinetic type</span><b>✦</b><span>Logo reveals</span><b>✦</b><span>Retention</span><b>✦</b>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" data-anim="talk,idle" data-cx="2.2" data-cx-m="0" data-cy-m="1.4" data-ruler="off">
+    <p class="manifesto-text" id="manifesto">Most editors cut footage. I build videos people <em>can't scroll past.</em> Every frame I touch has a job — hook, hold, or hit. No dead frames. Ever.</p>
+  </section>
+
+  <!-- DOMAIN: for a moment, someone else takes over -->
+  <section class="domain" id="domain" data-anim="idle" data-cx="0" data-cy="0" data-cx-m="0" data-cy-m="0" data-ruler="off">
+    <div class="domain-kanji l" aria-hidden="true">領域展開</div>
+    <div class="domain-kanji r" aria-hidden="true">伏魔御廚子</div>
+    <p class="domain-cap"><span>Domain expansion:</span> <em>your feed.</em></p>
+  </section>
+
+  <!-- METHOD: horizontal -->
+  <section class="method" id="method">
+    <div class="method-head">
+      <p class="eyebrow">Here's how I work</p>
+      <h2 class="h2"><span class="count-big" id="ruleNow">01</span><span class="slash">/07</span></h2>
+    </div>
+    <div class="method-window"><div class="method-track" id="methodTrack">
+      <article class="rule" data-anim="think,idle">
+        <span class="rule-n">01</span>
+        <h3>I study<br>before I cut.</h3>
+        <p>Before I open the timeline, I watch your best and worst videos — and your competitors' too. I find what makes people stay and what makes them leave. Then I edit with that in mind.</p>
+        <span class="rule-tag">Research</span>
+      </article>
+      <article class="rule" data-anim="talk,point,idle">
+        <span class="rule-n">02</span>
+        <h3>The first 3 seconds decide everything.</h3>
+        <p>I treat your opening like a movie trailer. A strong visual, a bold line and a reason to keep watching. If the hook doesn't hit, nothing else matters.</p>
+        <span class="rule-tag">Hooks</span>
+      </article>
+      <article class="rule" data-anim="point,talk,idle">
+        <span class="rule-n">03</span>
+        <h3>No dead frames. Ever.</h3>
+        <p>Static shots kill retention. My edits move: punch-ins, zoom moves, whip transitions, animated captions and sound effects timed to the beat. Your viewer never gets a moment to leave.</p>
+        <span class="rule-tag">Retention</span>
+      </article>
+      <article class="rule" data-anim="dance,idle">
+        <span class="rule-n">04</span>
+        <h3>Sound is half the edit.</h3>
+        <p>Whooshes on zooms, risers before the reveal, clicks on key words. Most editors forget sound. I design it.</p>
+        <span class="rule-tag">Sound design</span>
+      </article>
+      <article class="rule" data-anim="point,talk,idle">
+        <span class="rule-n">05</span>
+        <h3>I build what a camera can't shoot.</h3>
+        <p>I'm also a Blender 3D artist. A room that isn't built yet, a product that isn't manufactured yet, a walkthrough of a space that's still on paper — I render it photoreal. Not toy-like 3D. The real thing.</p>
+        <span class="rule-tag">Blender 3D</span>
+      </article>
+      <article class="rule" data-anim="clap,dance,idle">
+        <span class="rule-n">06</span>
+        <h3>Motion graphics that look expensive.</h3>
+        <p>Logo reveals, kinetic typography, glossy titles, number counters, clean lower-thirds. The kind of polish that makes a small brand look like a big one.</p>
+        <span class="rule-tag">Motion</span>
+      </article>
+      <article class="rule" data-anim="nod,idle">
+        <span class="rule-n">07</span>
+        <h3>You sleep,<br>I edit.</h3>
+        <p>I'm in India (IST). Send your footage at the end of your day and wake up to a finished first draft.</p>
+        <span class="rule-tag">Speed</span>
+      </article>
+    </div>
+    </div>
+    <div class="method-progress"><i id="methodBar"></i></div>
+  </section>
+
+  <!-- RETENTION: the graph every editor is judged by -->
+  <section class="ret" id="hook" data-anim="idle" data-cx="0" data-ruler="off">
+    <div class="ret-ghost" id="retGhost" aria-hidden="true">HOOK</div>
+    <div class="ret-inner">
+      <div class="ret-head">
+        <p class="eyebrow">The only graph that matters · scroll to play</p>
+        <h2 class="h2">Retention,<br><em>engineered.</em></h2>
+      </div>
+      <div class="ret-live">
+        <div class="ret-big"><span id="retNum">100</span><i>%</i></div>
+        <p>still watching at <b id="retT">0:00</b></p>
+        <p class="ret-vs">average reel: <b id="retAvg">100%</b></p>
+      </div>
+      <div class="ret-chart" id="retChart">
+        <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="retFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--amber)" stop-opacity=".35"/><stop offset="1" stop-color="var(--amber)" stop-opacity="0"/></linearGradient>
+            <clipPath id="retClip"><rect id="retClipRect" x="0" y="0" width="0" height="400"/></clipPath>
+          </defs>
+          <g class="ret-grid"><line x1="0" x2="1000" y1="20" y2="20"/><line x1="0" x2="1000" y1="110" y2="110"/><line x1="0" x2="1000" y1="200" y2="200"/><line x1="0" x2="1000" y1="290" y2="290"/><line x1="0" x2="1000" y1="380" y2="380"/></g>
+          <g clip-path="url(#retClip)">
+            <path class="ret-area" id="retArea"/>
+            <path class="ret-avg" id="retAvgPath"/>
+            <path class="ret-mine" id="retMine"/>
+          </g>
+        </svg>
+        <i class="ret-cursor" id="retCursor"></i>
+        <i class="ret-dot" id="retDot"></i>
+        <b class="beat" data-at="0.08" data-word="HOOK" style="left:8%">Hook <span>0–3s · punch-in, bold line</span></b>
+        <b class="beat" data-at="0.45" data-word="HOLD" style="left:45%">Hold <span>whip, captions on the beat</span></b>
+        <b class="beat" data-at="0.84" data-word="HIT" style="left:84%">Hit <span>riser, reveal, payoff</span></b>
+        <div class="ret-axis"><span>0s</span><span>10s</span><span>20s</span><span>30s</span></div>
+      </div>
+      <div class="ret-legend"><span class="l-mine">My edit</span><span class="l-avg">Average reel</span><span class="l-note">The shape I build for, not a client stat.</span></div>
+    </div>
+  </section>
+
+  <!-- ME: 3D spotlight -->
+  <section class="me" id="me" data-anim="wave,idle" data-cx="0" data-cy="0" data-cx-m="0" data-cy-m="0.3">
+    <div class="me-title">
+      <p class="eyebrow">The guy behind the timeline</p>
+      <h2 class="h2 me-h">Hi, I'm <em>Kartik.</em></h2>
+    </div>
+    <ul class="facts">
+      <li class="fact f1"><b>Hooks</b><span>first 3 seconds, always</span></li>
+      <li class="fact f2"><b>Editor</b><span>by obsession</span></li>
+      <li class="fact f3"><b>3D artist</b><span>by curiosity</span></li>
+      <li class="fact f4"><b>IST</b><span>working on your timezone</span></li>
+    </ul>
+    <p class="me-placeholder">3D me is loading in soon.</p>
+    <p class="me-sub">Click me. Drag me. I don't bite.</p>
+  </section>
+
+  <!-- EXPECT -->
+  <section class="expect" data-anim="nod,idle" data-cx="2.3" data-cx-m="0" data-cy-m="1.5" data-ruler="off">
+    <p class="eyebrow">What you can expect</p>
+    <div class="expect-list">
+      <div class="ex"><span class="ex-big"><b data-count="24">0</b>–<b data-count="48">0</b>h</span><span class="ex-txt">First draft in your inbox</span></div>
+      <div class="ex"><span class="ex-big"><b data-count="0" data-from="99">0</b></span><span class="ex-txt">Ghosting. Clear communication, always</span></div>
+      <div class="ex"><span class="ex-big">∞</span><span class="ex-txt">Revisions until it feels right</span></div>
+      <div class="ex"><span class="ex-big"><b data-count="4">0</b></span><span class="ex-txt">Platforms, export-ready: Reels · Shorts · TikTok · YouTube</span></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" data-anim="wave,idle" data-cx="2.0" data-cx-m="0" data-cy-m="1.4">
+    <div class="dangle" aria-hidden="true"><i class="thread"></i><svg class="spider" viewBox="-20 -20 40 40"><g class="legs"><path d="M-4-3q-8-6-12-2M-4 0q-9-2-13 3M-4 3q-8 2-11 8M-3 5q-5 5-6 11M4-3q8-6 12-2M4 0q9-2 13 3M4 3q8 2 11 8M3 5q5 5 6 11"/></g><ellipse cx="0" cy="-5" rx="4" ry="4"/><ellipse cx="0" cy="4" rx="5.5" ry="7"/><path class="mark" d="M0 1v6M-2 3l2 1 2-1"/></svg></div>
+    <div class="contact-inner">
+      <p class="eyebrow">Free retention check</p>
+      <h2 class="contact-title"><span class="line"><span class="w">Send me one</span></span><span class="line"><span class="w">of your <em>videos.</em></span></span></h2>
+      <p class="contact-sub">I'll tell you exactly what's losing your viewers. For free.</p>
+      <div class="contact-btns">
+        <a class="btn btn-solid magnetic" data-link="email" data-cursor="Email" href="#"><span>Email me</span><i>↗</i></a>
+        <a class="btn magnetic" data-link="instagram" data-cursor="DM" href="#"><span>Instagram</span><i>↗</i></a>
+        <a class="btn magnetic" data-link="whatsapp" data-cursor="Chat" href="#"><span>WhatsApp</span><i>↗</i></a>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>© 2026 Kartik</span>
+      <span>Your friendly neighbourhood video editor.</span>
+      <a href="#top" class="magnetic">Back to top ↑</a>
+    </footer>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
