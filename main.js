@@ -13,8 +13,8 @@ const { gsap, ScrollTrigger } = window;
 gsap.registerPlugin(ScrollTrigger);
 
 const qs = new URLSearchParams(location.search);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && !qs.has('motion');
-if (qs.has('motion')) document.documentElement.classList.add('force-motion');
+const reduce = false; // full motion for everyone (he asked for it always smooth)
+document.documentElement.classList.add('force-motion');
 const isMobile = () => innerWidth < 820;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
