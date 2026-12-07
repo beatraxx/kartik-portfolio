@@ -371,6 +371,8 @@ $$('.magnetic').forEach((el) => {
     typed = (typed + e.key.toLowerCase()).slice(-5);
     if (typed === 'mahii') { typed = ''; forMahii(); }
   }, true);
+  // on a phone (no keyboard to type it): tap him
+  addEventListener('avatar:tap', (e) => { if (e.detail.touch || matchMedia('(hover: none)').matches) gsap.delayedCall(0.25, forMahii); });
   // or open the site with #mahii at the end of the link
   window.__forMahiiOnLoad = () => { if (/^#mahii$/i.test(location.hash)) gsap.delayedCall(1.4, forMahii); };
 })();

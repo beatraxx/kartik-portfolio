@@ -115,15 +115,18 @@ export function createFlat({ src = 'assets/me-render.webp', onHover } = {}) {
   const over = (e) => { const r = img.getBoundingClientRect(); return e.clientX > r.left + r.width * 0.15 && e.clientX < r.right - r.width * 0.15 && e.clientY > r.top && e.clientY < r.bottom; };
   addEventListener('pointermove', (e) => {
     mouse.x = e.clientX; mouse.y = e.clientY;
-    if (drag) { dragYaw = drag.yaw + (e.clientX - drag.x) * 0.6; drag.moved = drag.moved || Math.abs(e.clientX - drag.x) > 5; return; }
+    if (drag) { dragYaw = drag.yaw + (e.clientX - drag.x) * 0.6; drag.moved = drag.moved || Math.abs(e.clientX - drag.x) > 5 || Math.abs(e.clientY - drag.y) > 8; return; }
     const h = visible && !isUI(e.target) && over(e);
     if (h !== hover) { hover = h; wrap.classList.toggle('hover', h); onHover && onHover(h); }
   }, { passive: true });
-  addEventListener('pointerdown', (e) => { if (!visible || isUI(e.target) || !over(e)) return; drag = { x: e.clientX, yaw: dragYaw, moved: false }; });
-  addEventListener('pointerup', () => {
+  addEventListener('pointerdown', (e) => { if (!visible || isUI(e.target) || !over(e)) return; drag = { x: e.clientX, y: e.clientY, yaw: dragYaw, moved: false }; });
+  addEventListener('pointerup', (e) => {
     if (!drag) return; const moved = drag.moved; drag = null;
-    if (moved) { const o = { v: dragYaw }; gsap.to(o, { v: 0, duration: 1.2, ease: 'elastic.out(1, 0.4)', onUpdate: () => (dragYaw = o.v) }); } else react();
+    if (moved) { const o = { v: dragYaw }; gsap.to(o, { v: 0, duration: 1.2, ease: 'elastic.out(1, 0.4)', onUpdate: () => (dragYaw = o.v) }); }
+    else { react(); dispatchEvent(new CustomEvent('avatar:tap', { detail: { touch: e.pointerType === 'touch' } })); }
   });
+  // a phone scroll that started on him is not a tap
+  addEventListener('pointercancel', () => { if (!drag) return; drag = null; gsap.to({ v: dragYaw }, { v: 0, duration: 0.6, onUpdate() { dragYaw = this.targets()[0].v; } }); });
   addEventListener('resize', layout);
 
   // double-click anywhere: thwip, a web line from his raised hand
