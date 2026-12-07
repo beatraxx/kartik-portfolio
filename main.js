@@ -16,6 +16,8 @@ const qs = new URLSearchParams(location.search);
 const reduce = false; // full motion for everyone (he asked for it always smooth)
 document.documentElement.classList.add('force-motion');
 const isMobile = () => innerWidth < 820;
+// phones: the browser bar showing/hiding must not re-measure the page mid-scroll (that causes jumps)
+ScrollTrigger.config({ ignoreMobileResize: true });
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -385,4 +387,4 @@ $$('[data-link]').forEach((a) => {
 });
 
 // resize → rebuild layout-dependent bits
-let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { setChartH(); ScrollTrigger.refresh(); }, 250); });
+let rT, lastW = innerWidth; addEventListener('resize', () => { if (matchMedia('(hover: none)').matches && innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rT); rT = setTimeout(() => { setChartH(); ScrollTrigger.refresh(); }, 250); });
