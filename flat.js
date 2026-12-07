@@ -100,7 +100,7 @@ export function createFlat({ src = 'assets/me-render.webp', onHover } = {}) {
   function glitch() { gsap.fromTo(fx, { glitch: 1 }, { glitch: 0, duration: 0.6, ease: 'steps(6)' }); }
   let reactI = 0;
   function react() {
-    say(reactI === 10 ? '11.03 ♥' : LINES[reactI % LINES.length]);
+    say(reactI % 5 === 0 ? '11.03 ♥' : LINES[(reactI - Math.ceil(reactI / 5)) % LINES.length]);  // first click, then every 5th
     glitch();
     const r = reactI++ % 3;
     if (r === 0) hop(1);
