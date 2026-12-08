@@ -4,7 +4,7 @@
 // - scroll zooms into his face, with an amber scan line, halo, orbit rings and particles
 // - fast scrolling or a click = RGB glitch split
 export const HEIGHT = 1.85;
-const LINES = ['Haan bhai? 👋', 'Arre, gudgudi hoti hai!', '11.03 ♥', 'Scroll karo, zoom hota hai.', 'Footage bhejo, magic dekho.', 'Hook. Hold. Hit.', 'Click karte raho, main thakta nahi.', 'Drag me, I turn.', 'Great footage, great responsibility.'];
+const LINES = ['Haan bhai? 👋', 'Arre, gudgudi hoti hai!', 'Scroll karo, zoom hota hai.', 'Footage bhejo, magic dekho.', 'Hook. Hold. Hit.', 'Click karte raho, main thakta nahi.', 'Drag me, I turn.', 'Great footage, great responsibility.'];
 const VIEW_H = 3.19, LOOK_Y = 0.95;
 // a hand-drawn web for the halo: spokes + sagging rings
 function webSVG() {
@@ -100,7 +100,7 @@ export function createFlat({ src = 'assets/me-render.webp', onHover } = {}) {
   function glitch() { gsap.fromTo(fx, { glitch: 1 }, { glitch: 0, duration: 0.6, ease: 'steps(6)' }); }
   let reactI = 0;
   function react() {
-    say(LINES[reactI % LINES.length]);
+    say(reactI % 11 === 10 ? '11.03 ♥' : LINES[(reactI - Math.floor(reactI / 11)) % LINES.length]);  // 11th click (22nd, 33rd...) = 11.03
     glitch();
     const r = reactI++ % 3;
     if (r === 0) hop(1);
