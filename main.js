@@ -88,7 +88,6 @@ function intro() {
       lenis && lenis.start();
       placeAvatar($('.hero'));
       if (avatar) gsap.delayedCall(0.6, () => avatar && avatar.say('Hi! Main Kartik 👋'));
-      window.__forMahiiOnLoad && window.__forMahiiOnLoad();
     }, '-=0.5')
     .from('.hero-title .w', { yPercent: 115, rotate: 4, duration: 1.2, stagger: 0.09, ease: 'expo.out' }, '-=0.35')
     .from('.hero .reveal-up', { y: 30, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out' }, '-=0.8')
@@ -316,7 +315,7 @@ $$('.magnetic').forEach((el) => {
     const now = new Date();
     const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }).format(now);
     const h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hourCycle: 'h23' }).format(now);
-    el.textContent = `IST ${t} · ${t === '11:03' ? '♥' : h >= 9 && h < 24 ? 'editing' : 'rendering'}`;
+    el.textContent = `IST ${t} · ${h >= 9 && h < 24 ? 'editing' : 'rendering'}`;
   };
   tick(); setInterval(tick, 15000);
 })();
@@ -327,7 +326,7 @@ $$('.magnetic').forEach((el) => {
   const FLOWERS = ['🌹', '🌹', '🌹', '🌸', '🌺', '🌷', '🌹', '💐', '🌸', '🌹'];
   const small = innerWidth < 820, NB = small ? 22 : 36, NR = small ? 18 : 30;
   const bloom = document.createElement('div'); bloom.className = 'bloom';
-  bloom.innerHTML = '<div class="bloom-msg"><span>I love you</span><b>my Mahii princess</b><em>11.03 ♥</em></div>';
+  bloom.innerHTML = '<div class="bloom-msg"><span>I love you</span><b>my Mahii princess</b></div>';
   const msg = bloom.querySelector('.bloom-msg');
   const mk = (cls) => { const f = document.createElement('i'); f.className = 'flower ' + cls; bloom.appendChild(f); return f; };
   const blooms = Array.from({ length: NB }, () => mk('b')), rains = Array.from({ length: NR }, () => mk('r'));
@@ -371,10 +370,6 @@ $$('.magnetic').forEach((el) => {
     typed = (typed + e.key.toLowerCase()).slice(-5);
     if (typed === 'mahii') { typed = ''; forMahii(); }
   }, true);
-  // on a phone (no keyboard to type it): tap him
-  addEventListener('avatar:tap', (e) => { if (e.detail.touch || matchMedia('(hover: none)').matches) gsap.delayedCall(0.25, forMahii); });
-  // or open the site with #mahii at the end of the link
-  window.__forMahiiOnLoad = () => { if (/^#mahii$/i.test(location.hash)) gsap.delayedCall(1.4, forMahii); };
 })();
 
 // ---------------- contact links ----------------

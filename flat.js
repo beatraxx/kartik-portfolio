@@ -5,7 +5,6 @@
 // - fast scrolling or a click = RGB glitch split
 export const HEIGHT = 1.85;
 const VIEW_H = 3.19, LOOK_Y = 0.95;
-const LINES = ['Haan bhai? 👋', 'Arre, gudgudi hoti hai!', 'Scroll karo, zoom hota hai.', 'Footage bhejo, magic dekho.', 'Hook. Hold. Hit.', 'Click karte raho, main thakta nahi.', 'Drag me, I turn.', 'Great footage, great responsibility.'];
 // a hand-drawn web for the halo: spokes + sagging rings
 function webSVG() {
   const N = 12, rings = [18, 34, 50, 66, 82, 98]; let d = '';
@@ -100,7 +99,7 @@ export function createFlat({ src = 'assets/me-render.webp', onHover } = {}) {
   function glitch() { gsap.fromTo(fx, { glitch: 1 }, { glitch: 0, duration: 0.6, ease: 'steps(6)' }); }
   let reactI = 0;
   function react() {
-    say(reactI % 5 === 0 ? '11.03 ♥' : LINES[(reactI - Math.ceil(reactI / 5)) % LINES.length]);  // first click, then every 5th
+    say('11.03 ♥');  // every click / tap
     glitch();
     const r = reactI++ % 3;
     if (r === 0) hop(1);
@@ -123,7 +122,7 @@ export function createFlat({ src = 'assets/me-render.webp', onHover } = {}) {
   addEventListener('pointerup', (e) => {
     if (!drag) return; const moved = drag.moved; drag = null;
     if (moved) { const o = { v: dragYaw }; gsap.to(o, { v: 0, duration: 1.2, ease: 'elastic.out(1, 0.4)', onUpdate: () => (dragYaw = o.v) }); }
-    else { react(); dispatchEvent(new CustomEvent('avatar:tap', { detail: { touch: e.pointerType === 'touch' } })); }
+    else react();
   });
   // a phone scroll that started on him is not a tap
   addEventListener('pointercancel', () => { if (!drag) return; drag = null; gsap.to({ v: dragYaw }, { v: 0, duration: 0.6, onUpdate() { dragYaw = this.targets()[0].v; } }); });
