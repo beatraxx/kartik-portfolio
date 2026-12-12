@@ -35,6 +35,7 @@
   <nav>
     <a href="#method">Method</a>
     <a href="#hook">Retention</a>
+    <a href="#work">Work</a>
     <a href="#me">Me</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -197,6 +198,54 @@
     </div>
   </section>
 
+  <!-- WORK: real reels I edited -->
+  <section class="work" id="work" data-anim="idle" data-ruler="off">
+    <div class="work-ghost" aria-hidden="true">WORK</div>
+    <div class="work-head">
+      <p class="eyebrow">Selected work · hover to preview · click for sound</p>
+      <h2 class="h2">Proof,<br><em>not promises.</em></h2>
+      <p class="work-sub">Real reels I edited. Same rules as above: hook, hold, hit.</p>
+    </div>
+    <div class="work-stage" id="workStage">
+      <article class="reel r-left" data-src="assets/work/luxury.mp4" data-ig="https://www.instagram.com/reel/DgkYB93tRue/" data-cursor="Play" tabindex="0">
+        <div class="pose"><div class="phone"><video muted loop playsinline preload="none" poster="assets/work/luxury.jpg"></video><i class="glare"></i><span class="snd">♪ Play with sound</span></div></div>
+        <div class="reel-meta">
+          <span class="tag">Interior design brand · tips reel</span>
+          <h3>Make it feel <em>luxury.</em></h3>
+          <ul class="stats"><li><b data-n="1958">1,958</b>likes</li><li><b data-n="1779">1,779</b>shares</li></ul>
+          <p class="did">Upgrade counters · before / after inserts · ✕ and ✓ callouts · word-by-word captions</p>
+        </div>
+      </article>
+      <article class="reel r-mid" data-src="assets/work/nidhi.mp4" data-ig="https://www.instagram.com/reel/DgxA4BatV_Y/" data-cursor="Play" tabindex="0">
+        <div class="pose"><div class="phone"><video muted loop playsinline preload="none" poster="assets/work/nidhi.jpg"></video><i class="glare"></i><span class="badge"><i></i>1M+ views</span><span class="snd">♪ Play with sound</span></div></div>
+        <div class="reel-meta">
+          <span class="tag">Creator · Hinglish storytelling reel</span>
+          <h3>Case <em>solved.</em></h3>
+          <ul class="stats"><li><b data-n="1" data-suf="M+">1M+</b>views</li><li><b data-n="11.9" data-suf="K" data-dec="1">11.9K</b>likes</li><li><b data-n="3665">3,665</b>shares</li></ul>
+          <p class="did">Glitch-cut hook · face cards that build the family tree · word captions · sound design</p>
+        </div>
+      </article>
+      <article class="reel r-right" data-src="assets/work/office.mp4" data-ig="https://www.instagram.com/reel/DgfVguHNJzT/" data-cursor="Play" tabindex="0">
+        <div class="pose"><div class="phone"><video muted loop playsinline preload="none" poster="assets/work/office.jpg"></video><i class="glare"></i><span class="snd">♪ Play with sound</span></div></div>
+        <div class="reel-meta">
+          <span class="tag">Interior design brand · mistakes reel</span>
+          <h3>3 office <em>mistakes.</em></h3>
+          <ul class="stats"><li><b>3</b>mistakes</li><li><b>54s</b>no dead frames</li></ul>
+          <p class="did">Mistake counters · B-roll inserts · split-screen reveals · animated captions</p>
+        </div>
+      </article>
+    </div>
+    <article class="reel wide" data-src="assets/work/promo3d.mp4" data-ig="https://www.instagram.com/reel/Dg1gMJFi7O4/" data-cursor="Play" tabindex="0">
+      <div class="pose"><div class="screen"><video muted loop playsinline preload="none" poster="assets/work/promo3d.jpg"></video><span class="snd">♪ Play with sound</span></div></div>
+      <div class="reel-meta">
+        <span class="tag">My own promo · 3D motion graphics</span>
+        <h3>Engineered <em>in 3D.</em></h3>
+        <p class="did">Text behind the subject · a 3D wall of my own website · a live editor timeline · a 3D laptop and phone · beat-synced cuts and sound design</p>
+        <ul class="stats left"><li><b>7</b>scenes</li><li><b>37s</b>on the beat</li><li><b>0</b>templates</li></ul>
+      </div>
+    </article>
+  </section>
+
   <!-- ME: 3D spotlight -->
   <section class="me" id="me" data-anim="wave,idle" data-cx="0" data-cy="0" data-cx-m="0" data-cy-m="0.3">
     <div class="me-title">
@@ -247,6 +296,11 @@
 </main>
 
 <div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" data-cursor="Close" aria-label="Close">✕</button>
+  <div class="lb-frame"><video id="lbVideo" controls playsinline></video></div>
+  <div class="lb-meta"><span class="tag" id="lbTag"></span><a id="lbIg" class="btn" target="_blank" rel="noopener"><span>Watch on Instagram</span><i>↗</i></a></div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>

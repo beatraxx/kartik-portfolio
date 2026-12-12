@@ -170,6 +170,8 @@ function buildScroll() {
 
   // --- retention graph: scroll = playing the video
   buildRetention();
+  // --- selected work
+  buildWork();
   // --- me: spotlight on the 3D model
   shapeTrigger($('.me'));
   gsap.from('.fact', { y: 30, opacity: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.me', start: 'top 55%' } });
@@ -256,6 +258,56 @@ function buildRetention() {
 
 // ---------------- un-dim canvas outside dim sections ----------------
 // (sections without dim set their own state in shapeTrigger)
+
+// ---------------- selected work: real reels ----------------
+function buildWork() {
+  const reels = $$('.reel');
+  if (!reels.length) return;
+  // load + play muted only while on screen (saves data on phones)
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const r = e.target, v = $('video', r);
+    if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = r.dataset.src; v.play().catch(() => {}); r.classList.add('on'); }
+    else { v.pause(); r.classList.remove('on'); }
+  }), { threshold: 0.3 });
+  reels.forEach((r) => io.observe(r));
+  // tilt toward the cursor
+  if (!matchMedia('(hover: none)').matches) reels.forEach((r) => {
+    const el = $('.phone, .screen', r);
+    r.addEventListener('pointermove', (e) => {
+      const b = r.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+      gsap.to(el, { rotateY: x * (r.classList.contains('wide') ? 8 : 18), rotateX: -y * 10, duration: 0.5, ease: 'power3.out', transformPerspective: 900 });
+    });
+    r.addEventListener('pointerleave', () => gsap.to(el, { rotateY: 0, rotateX: 0, duration: 1, ease: 'elastic.out(1,0.55)' }));
+  });
+  // click = full player with sound
+  const lb = $('#lightbox'), lv = $('#lbVideo');
+  const open = (r) => {
+    $$('.reel video').forEach((v) => v.pause());
+    lv.src = r.dataset.src; lv.poster = $('video', r).poster; lv.muted = false; lv.currentTime = 0;
+    $('#lbTag').textContent = $('.tag', r).textContent; $('#lbIg').href = r.dataset.ig;
+    lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); lenis && lenis.stop();
+    lv.play().catch(() => {});
+  };
+  const close = () => {
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); lv.pause(); lv.removeAttribute('src'); lv.load(); lenis && lenis.start();
+    $$('.reel.on video').forEach((v) => v.play().catch(() => {}));
+  };
+  reels.forEach((r) => { r.addEventListener('click', () => open(r)); r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(r); } }); });
+  $('#lbClose').addEventListener('click', close);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+  // entrance + counters
+  gsap.from('.work-head > *', { y: 40, opacity: 0, stagger: 0.1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.work', start: 'top 70%' } });
+  gsap.from('.work-stage .reel', { y: 140, rotateX: 28, opacity: 0, stagger: 0.14, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: '.work-stage', start: 'top 85%' } });
+  gsap.from('.reel.wide', { y: 100, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.reel.wide', start: 'top 85%' } });
+  $$('.stats b[data-n]').forEach((b) => {
+    const end = +b.dataset.n, dec = +(b.dataset.dec || 0), suf = b.dataset.suf || '', o = { v: 0 };
+    const fmt = (v) => (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-IN')) + suf;
+    b.textContent = fmt(0);
+    ScrollTrigger.create({ trigger: b, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', onUpdate: () => (b.textContent = fmt(o.v)) }) });
+  });
+  shapeTrigger($('.work'), { dim: true });
+}
 
 // ---------------- cursor: a web splat on a strand ----------------
 const splatPath = (R) => {
